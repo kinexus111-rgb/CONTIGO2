@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Contigo · Registro y seguimiento de vacunación</title>
+<meta name="claude:search" content="Sitio web accesible para registrarse y agendar la cita de vacunación contra COVID-19, consultar la cita y reportar cómo se siente la persona después de vacunarse. Incluye letra grande, alto contraste, lectura en voz alta, semáforo de síntomas y ayuda por teléfono o videollamada en lengua de señas. Incluye registro de dirección para vacunación a domicilio, dictado por voz y una vista de demostración para el personal del centro. Prototipo de portal de vacunación o cartilla digital.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#F6F4EE;--sf:#fff;--ink:#1F2A24;--mu:#4A5750;--pr:#0F6B5C;--on:#fff;--soft:#DDEFEA;--bd:#B9B4A4;--ok:#14532D;--okb:#D6EEDC;--wa:#7A3E00;--wab:#FDE9C8;--ba:#8F1D14;--bab:#FBDAD6;--fo:#1D4ED8;--ff:system-ui,'Segoe UI',Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--sf:#1B2421;--ink:#EEF2EF;--mu:#B7C2BC;--pr:#5EC4B0;--on:#06201B;--soft:#17342E;--bd:#3A4A44;--ok:#8FE0A8;--okb:#17331F;--wa:#F5C477;--wab:#3A2A10;--ba:#FFB4AB;--bab:#43201C;--fo:#8AB4FF}}
+:root[data-theme="dark"]{--bg:#121715;--sf:#1B2421;--ink:#EEF2EF;--mu:#B7C2BC;--pr:#5EC4B0;--on:#06201B;--soft:#17342E;--bd:#3A4A44;--ok:#8FE0A8;--okb:#17331F;--wa:#F5C477;--wab:#3A2A10;--ba:#FFB4AB;--bab:#43201C;--fo:#8AB4FF}
+:root[data-contrast="high"]{--bg:#000;--sf:#000;--ink:#fff;--mu:#fff;--pr:#FFE600;--on:#000;--soft:#000;--bd:#fff;--ok:#fff;--okb:#000;--wa:#fff;--wab:#000;--ba:#fff;--bab:#000;--fo:#00E5FF}
+:root[data-dys="true"]{--ff:'Atkinson Hyperlegible',Verdana,sans-serif;letter-spacing:.03em;word-spacing:.12em}
+:root[data-lh="true"]{--lh:1.95}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+*{box-sizing:border-box}
+html{font-size:calc(100% * var(--fs,1))}body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/var(--lh,1.55) var(--ff)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .5em}h2{font-size:1.5rem;margin:1.2em 0 .5em;line-height:1.25}h3{font-size:1.2rem;margin:0 0 .3em}
+a{color:var(--pr)}
+:focus-visible{outline:3px solid var(--fo);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+.skip{position:absolute;left:-999px;top:0;background:var(--pr);color:var(--on);padding:12px 18px;z-index:50;font-weight:700}.skip:focus{left:8px;top:calc(env(safe-area-inset-top,0px) + 8px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:2px solid var(--bd)}
+.bar{max-width:1040px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:1.4rem;color:var(--pr);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;min-height:44px;padding:9px 14px;border-radius:22px;text-decoration:none;color:var(--ink);font-weight:600;border:2px solid transparent}
+nav a[aria-current="page"]{background:var(--soft);border-color:var(--pr);color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{min-height:52px;padding:10px 22px;border-radius:14px;border:2px solid var(--pr);background:var(--pr);color:var(--on);font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.s{background:transparent;color:var(--pr)}.btn.sm{min-height:44px;padding:6px 14px;font-size:.95rem}
+.btn.r{background:var(--ba);border-color:var(--ba);color:var(--bab)}
+main{max-width:1040px;margin:auto;padding:16px 16px 40px}
+.card,.panel{background:var(--sf);border:2px solid var(--bd);border-radius:16px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a.card{text-decoration:none;color:var(--ink);display:block}a.card:hover{border-color:var(--pr)}
+.num{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--pr);color:var(--on);align-items:center;justify-content:center;font-weight:800;margin-right:8px}
+.lead{font-size:1.2rem;color:var(--mu);max-width:60ch}
+#acc{display:none;border-top:2px solid var(--bd);background:var(--sf)}#acc.open{display:block}
+#acc .in{max-width:1040px;margin:auto;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.t{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
+input[type=checkbox],input[type=radio]{width:26px;height:26px;accent-color:var(--pr);flex:none}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;min-height:52px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--sf);border:2px solid var(--bd);border-radius:12px}
+.f{margin:0 0 16px}.f label{display:block;font-weight:700;margin-bottom:4px}.hint{color:var(--mu);font-size:.95rem;margin:0 0 6px}
+fieldset{border:2px solid var(--bd);border-radius:14px;margin:0 0 16px;padding:12px 14px}legend{font-weight:700;padding:0 6px}
+.opt{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:2px solid var(--bd);border-radius:12px;margin:8px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--pr);background:var(--soft)}
+.prog{height:12px;border-radius:6px;background:var(--bd);overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;width:20%;background:var(--pr);transition:width .3s}
+.err{color:var(--ba);background:var(--bab);border:2px solid var(--ba);border-radius:10px;padding:10px 12px;font-weight:600;margin:0 0 12px}.err:empty{display:none}
+.sem{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.sem button{min-height:100px;text-align:left;padding:14px 16px;border-radius:16px;border:3px solid;font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer}
+.sem button small{display:block;font-weight:500;font-size:.95rem;margin-top:4px}
+.sem button[aria-pressed=true]{outline:4px solid var(--fo);outline-offset:2px}
+.g{background:var(--okb);color:var(--ok);border-color:var(--ok)}.y{background:var(--wab);color:var(--wa);border-color:var(--wa)}.rd{background:var(--bab);color:var(--ba);border-color:var(--ba)}
+.res{border:3px solid;border-radius:16px;padding:16px;margin:16px 0}
+.cita{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.cita svg{background:#fff;border-radius:10px;padding:6px}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:0}
+details{border:2px solid var(--bd);border-radius:12px;padding:6px 14px;margin:8px 0;background:var(--sf)}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+#aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:60;max-width:92vw;font-weight:600}#aviso:empty{display:none}
+footer{max-width:1040px;margin:auto;padding:16px;color:var(--mu);font-size:.95rem}
+[hidden]{display:none!important}
+.btn:hover{filter:brightness(1.12)}a.card{transition:border-color .2s,transform .2s}a.card:hover{transform:translateY(-2px)}#s-inicio>h1{font-size:2.5rem;max-width:16em}.steps{display:flex;justify-content:space-between;list-style:none;margin:-6px 0 14px;padding:0;font-size:.85rem;color:var(--mu)}.steps li{flex:1;text-align:center}th{font-size:.9rem;color:var(--mu)}td{vertical-align:middle}footer a{color:var(--pr)}
+:root[data-motion="off"] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header>
+<div class="bar">
+<a class="brand" href="#inicio" aria-label="Contigo, ir al inicio">Contigo</a>
+<nav aria-label="Principal"><ul>
+<li><a href="#inicio">Inicio</a></li><li><a href="#registro">Registrarme</a></li><li><a href="#cita">Mi cita</a></li><li><a href="#sintomas">Cómo me siento</a></li><li><a href="#ayuda">Ayuda</a></li></ul></nav>
+<div class="tools">
+<button class="btn s sm" id="bLeer" type="button">Escuchar esta página</button>
+<button class="btn sm" id="bAcc" type="button" aria-expanded="false" aria-controls="acc">Accesibilidad</button>
+</div></div>
+<div id="acc" role="region" aria-label="Herramientas de accesibilidad"><div class="in">
+<div><b>Tamaño del texto</b><div style="display:flex;gap:8px;margin-top:6px"><button class="btn s sm" type="button" id="aMenos" aria-label="Reducir texto">A−</button><button class="btn s sm" type="button" id="aMas" aria-label="Agrandar texto">A+</button><span id="aTam" style="align-self:center">Normal</span></div></div>
+<label class="t"><input type="checkbox" id="pCon">Alto contraste</label>
+<div><label for="pTema"><b>Color de pantalla</b></label><select id="pTema"><option value="auto">Según mi dispositivo</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></div>
+<label class="t"><input type="checkbox" id="pDys">Letra fácil de leer</label>
+<label class="t"><input type="checkbox" id="pLh">Más espacio entre líneas</label>
+<label class="t"><input type="checkbox" id="pMov">Sin animaciones</label>
+<div><label for="pLen"><b>Idioma</b></label><select id="pLen"><option value="es">Español</option><option value="en">English</option><option disabled>Náhuatl (en preparación)</option><option disabled>Maya yucateco (en preparación)</option><option disabled>Mixteco (en preparación)</option></select><p class="hint">English cubre el menú y el inicio. Las lenguas indígenas se activarán con traducciones validadas por hablantes nativos.</p></div>
+<div style="display:flex;gap:8px;align-items:end"><button class="btn s sm" type="button" id="bParar">Detener voz</button><button class="btn s sm" type="button" id="bReset">Restablecer</button></div>
+</div></div>
+</header>
+
+<main id="main">
+<section id="s-inicio" hidden>
+<h1 tabindex="-1">Su vacuna, con apoyo en cada paso</h1>
+<p class="lead">Regístrese, consulte su cita y cuéntenos cómo se siente después de vacunarse. Es gratis y voluntaria. Si algo no se entiende, puede escucharlo, agrandarlo o pedir que le llamemos.</p>
+<div class="grid" style="margin:18px 0">
+<a class="card" href="#registro"><h3><span class="num">1</span>Registrarme</h3>Cinco pasos cortos para obtener su cita.</a>
+<a class="card" href="#cita"><h3><span class="num">2</span>Ver mi cita</h3>Fecha, hora, lugar y apoyos reservados.</a>
+<a class="card" href="#sintomas"><h3><span class="num">3</span>Cómo me siento</h3>Después de vacunarse, díganos cómo está.</a></div>
+<h2>Cómo funciona</h2>
+<ol><li>Se registra por internet, por teléfono o con un promotor.</li><li>Recibe su cita y recordatorios 7, 2 y 1 día antes.</li><li>Acude con el apoyo que necesite; un anfitrión lo acompaña.</li><li>Le damos seguimiento a las 24 horas, 72 horas y 7 días.</li></ol>
+<div class="panel" style="margin-top:18px"><h3>¿Sin internet o con dudas?</h3><p style="margin:.3em 0 12px">Llame sin costo al [número 800], las 24 horas, o pida ayuda a un promotor comunitario.</p><a class="btn s" href="#ayuda">Ver todas las formas de ayuda</a></div>
+</section>
+
+<section id="s-registro" hidden>
+<h1 tabindex="-1">Registro para su vacuna</h1>
+<div id="formWrap">
+<p id="pp" aria-live="polite" style="font-weight:700;margin:0">Paso 1 de 5</p><div class="prog" aria-hidden="true"><i id="bar"></i></div><ol class="steps" aria-hidden="true"><li>Datos</li><li>Apoyos</li><li>Contacto</li><li>Privacidad</li><li>Confirmar</li></ol>
+<form id="f" novalidate>
+<div id="err" class="err" role="alert"></div>
+<div class="paso"><h2 tabindex="-1">Sus datos</h2>
+<div class="f"><label for="nom">Nombre completo</label><input id="nom" type="text" autocomplete="name"></div>
+<div class="f"><label for="nac">Fecha de nacimiento</label><p class="hint" id="h1">Esta etapa es para personas de 29 a 75 años.</p><input id="nac" type="date" aria-describedby="h1"></div>
+<div class="f"><label for="curp">CURP (opcional)</label><p class="hint" id="h2">18 letras y números. Si no la tiene, marque la casilla de abajo; igual puede vacunarse.</p><input id="curp" type="text" maxlength="18" autocapitalize="characters" aria-describedby="h2"></div>
+<label class="t"><input type="checkbox" id="sinc">No tengo CURP</label>
+<div class="f" style="margin-top:12px"><label for="edo">Entidad donde vive</label><select id="edo"><option value="">Elija una opción</option></select></div></div>
+
+<div class="paso" hidden><h2 tabindex="-1">¿Necesita algún apoyo?</h2><p class="hint">Marque todo lo que le ayude. No tiene que comprobar nada.</p>
+<fieldset><legend>Apoyos</legend>
+<label class="opt"><input type="checkbox" name="ap" value="Intérprete de lengua de señas">Intérprete de lengua de señas</label>
+<label class="opt"><input type="checkbox" name="ap" value="Material en Braille o audio">Material en Braille o audio</label>
+<label class="opt"><input type="checkbox" name="ap" value="Rampa o silla de ruedas">Rampa o silla de ruedas</label>
+<label class="opt"><input type="checkbox" name="ap" value="Explicación en lectura fácil">Explicación sencilla, paso a paso</label>
+<label class="opt"><input type="checkbox" name="ap" value="Intérprete de mi lengua">Intérprete de mi lengua</label>
+<label class="opt"><input type="checkbox" name="ap" value="Ir acompañada o acompañado">Ir con un acompañante</label>
+<label class="opt"><input type="checkbox" name="ap" id="apCasa" value="Vacunación en mi casa">Vacunación en mi casa</label></fieldset>
+<div class="f"><label for="otro">Otro apoyo (opcional)</label><textarea id="otro" rows="2"></textarea></div></div>
+
+<div class="paso" hidden><h2 tabindex="-1">¿Cómo le avisamos?</h2>
+<fieldset><legend>Canal preferido</legend>
+<label class="opt"><input type="radio" name="can" value="Llamada con voz" checked>Llamada con voz</label>
+<label class="opt"><input type="radio" name="can" value="Mensaje de texto (SMS)">Mensaje de texto (SMS)</label>
+<label class="opt"><input type="radio" name="can" value="WhatsApp">WhatsApp</label>
+<label class="opt"><input type="radio" name="can" value="Videollamada en lengua de señas">Videollamada en lengua de señas</label>
+<label class="opt"><input type="radio" name="can" value="Visita de un promotor">Visita de un promotor</label></fieldset>
+<div class="f"><label for="tel">Teléfono (suyo o de una persona de confianza)</label><p class="hint" id="h3">10 dígitos. Si no tiene, déjelo vacío y un promotor irá a su domicilio.</p><input id="tel" type="tel" inputmode="numeric" maxlength="10" aria-describedby="h3"></div><fieldset id="dom" hidden><legend>Su dirección para la visita</legend><p class="hint">La usaremos solo para que la brigada llegue a su casa. Si no tiene calle o número, cuéntenos cómo llegar.</p><div class="f"><label for="dcalle">Calle y número</label><input id="dcalle" type="text" autocomplete="street-address"></div><div class="f"><label for="dcol">Colonia o localidad</label><input id="dcol" type="text"></div><div class="f"><label for="dmun">Municipio o alcaldía</label><input id="dmun" type="text"></div><div class="f"><label for="dcp">Código postal (opcional)</label><input id="dcp" type="text" inputmode="numeric" maxlength="5"></div><div class="f"><label for="dref">Cómo llegar</label><p class="hint" id="h4">Por ejemplo: casa azul, frente a la tienda, a dos cuadras de la iglesia.</p><textarea id="dref" rows="2" aria-describedby="h4"></textarea></div><div class="f"><label for="dper">Quién abrirá la puerta</label><input id="dper" type="text" placeholder="Nombre y parentesco"></div><div class="f"><label for="dhor">Mejor horario</label><select id="dhor"><option>Mañana</option><option>Tarde</option><option>Cualquiera</option></select></div><label class="opt"><input type="checkbox" id="desc">Hay escalones o el acceso es difícil</label><button class="btn s sm" type="button" id="bGeo">Compartir mi ubicación</button> <span id="geoSt" role="status"></span></fieldset></div>
+
+<div class="paso" hidden><h2 tabindex="-1">Sus datos están protegidos</h2>
+<div class="panel"><ul style="margin:0;padding-left:1.2em"><li>Solo pedimos lo necesario para vacunarle y cuidarle.</li><li>Sus datos se guardan cifrados y solo los ve el personal autorizado.</li><li>No se usan para ningún otro fin ni se comparten.</li><li>Puede pedir ver, corregir o borrar sus datos cuando quiera.</li></ul></div>
+<label class="opt" style="margin-top:14px"><input type="checkbox" id="cons">Entiendo y acepto el aviso de privacidad</label></div>
+
+<div class="paso" hidden><h2 tabindex="-1">Revise y confirme</h2><div class="panel"><dl id="res"></dl></div><p class="hint">Si algo está mal, use “Anterior” para corregirlo.</p></div>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+<button class="btn s" type="button" id="prev" hidden>Anterior</button><button class="btn" type="submit" id="next">Siguiente</button><button class="btn s" type="button" id="leePaso">Escuchar este paso</button><button class="btn s" type="button" id="vozPaso">Llenar este paso con mi voz</button></div><p class="hint" id="vozAviso" style="margin-top:10px">Puede dictar con el botón “Dictar” de cada campo. El dictado usa el servicio de voz de su navegador, que puede procesar el audio fuera de este sitio. Si prefiere, escriba sus respuestas.</p>
+</form></div>
+<div id="ok" hidden></div>
+</section>
+
+<section id="s-cita" hidden><h1 tabindex="-1">Mi cita</h1><div id="citaBox"></div></section>
+
+<section id="s-sintomas" hidden>
+<h1 tabindex="-1">¿Cómo se siente hoy?</h1>
+<p class="lead">Toque una opción o marque lo que siente. Le diremos qué hacer y avisaremos al equipo médico si hace falta.</p>
+<div class="sem" role="group" aria-label="Cómo me siento">
+<button type="button" class="g" data-n="0" aria-pressed="false">Bien, o con molestias leves<small>Dolor en el brazo, cansancio</small></button>
+<button type="button" class="y" data-n="1" aria-pressed="false">Algo me preocupa<small>Una persona le llamará pronto</small></button>
+<button type="button" class="rd" data-n="2" aria-pressed="false">Me siento muy mal<small>Atención inmediata</small></button></div>
+<fieldset style="margin-top:18px"><legend>Marque lo que siente (opcional)</legend>
+<label class="opt"><input type="checkbox" class="sy" data-n="0">Dolor o hinchazón en el brazo</label>
+<label class="opt"><input type="checkbox" class="sy" data-n="0">Cansancio o dolor de cabeza leve</label>
+<label class="opt"><input type="checkbox" class="sy" data-n="1">Fiebre por más de 2 días</label>
+<label class="opt"><input type="checkbox" class="sy" data-n="1">Dolor muy fuerte o que empeora</label>
+<label class="opt"><input type="checkbox" class="sy" data-n="1">Vómito o mareo que no se quita</label>
+<label class="opt"><input type="checkbox" class="sy" data-n="2">Dificultad para respirar</label>
+<label class="opt"><input type="checkbox" class="sy" data-n="2">Hinchazón de cara o garganta</label>
+<label class="opt"><input type="checkbox" class="sy" data-n="2">Desmayo o dolor en el pecho</label></fieldset>
+<div id="semRes" aria-live="polite"></div>
+</section>
+
+<section id="s-ayuda" hidden><h1 tabindex="-1">Ayuda</h1>
+<div class="grid">
+<div class="card"><h3>Llamar gratis, 24 horas</h3><p>Menú de voz en español y lenguas indígenas.</p><button class="btn" type="button" data-demo="Aquí se marcará el número 800 gratuito">[número 800]</button></div>
+<div class="card"><h3>WhatsApp o SMS</h3><p>Respuestas rápidas y, si hace falta, una persona le escribe.</p><button class="btn s" type="button" data-demo="Aquí se abrirá el chat de WhatsApp">Escribir</button></div>
+<div class="card"><h3>Videollamada en lengua de señas</h3><p>Un intérprete le atiende en pantalla.</p><button class="btn s" type="button" id="bLsm">Iniciar videollamada</button></div></div>
+<div id="lsm" class="panel" hidden style="margin-top:14px" role="status"></div>
+<h2>Pida que le llamemos</h2>
+<form id="fl" class="panel" novalidate><div id="errl" class="err" role="alert"></div>
+<div class="f"><label for="lt">Teléfono</label><input id="lt" type="tel" inputmode="numeric" maxlength="10"></div>
+<div class="f"><label for="lh">Mejor horario</label><select id="lh"><option>Mañana</option><option>Tarde</option><option>Noche</option></select></div>
+<button class="btn" type="submit">Pedir llamada</button></form>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Tiene costo la vacuna?</summary><p>No. Es gratuita y voluntaria.</p></details>
+<details><summary>¿Y si no tengo internet ni celular?</summary><p>Puede registrarse por teléfono, con un promotor que visita su casa o en un módulo cercano.</p></details>
+<details><summary>¿Puedo ir acompañada o acompañado?</summary><p>Sí, sin ningún trámite extra.</p></details>
+<details><summary>¿Qué pasa si no puedo salir de casa?</summary><p>Marque “Vacunación en mi casa” en el registro y una brigada irá a verle.</p></details>
+<details><summary>¿Qué hago si me siento mal después?</summary><p>Vaya a “Cómo me siento”. Si tiene dificultad para respirar, hinchazón de cara o garganta, desmayo o dolor en el pecho, llame al 911.</p></details>
+</section>
+<section id="s-personal" hidden><h1 tabindex="-1">Personal del centro</h1><p class="lead">Vista de demostración para recepción y aplicación. En la versión final se entra con usuario, contraseña y doble verificación, y solo se ven los datos necesarios.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="panel"><h2 style="margin-top:0">1 · Recepción</h2><div class="f"><label for="pf">Folio o código QR</label><input id="pf" type="text"></div><button class="btn" type="button" id="pBus">Buscar</button><div id="errp" class="err" role="alert" style="margin-top:10px"></div><h3 style="margin-top:16px">Fila de hoy</h3><div style="overflow-x:auto"><table id="pCola" style="width:100%;border-collapse:collapse"></table></div><p>Atendidas hoy: <b id="pCnt">0</b></p></div><div class="panel"><h2 style="margin-top:0">2 · Ficha de aplicación</h2><p id="pVacia">Elija a una persona de la fila para empezar.</p><div id="pForm" hidden><p style="margin:0"><b id="pQuien"></b></p><div id="pApoyos"></div><div id="errp2" class="err" role="alert"></div><div id="pReg"><div class="f"><label for="pdosis">Dosis</label><select id="pdosis"><option>Primera dosis</option><option>Segunda dosis</option></select></div><div class="f"><label for="lote">Lote del frasco</label><input id="lote" type="text"></div><div class="f"><label for="pbra">Sitio de aplicación</label><select id="pbra"><option>Brazo izquierdo</option><option>Brazo derecho</option></select></div><div class="f"><label for="paplica">Quién aplica</label><input id="paplica" type="text"></div><button class="btn" type="button" id="pRegBtn">Registrar aplicación</button></div><div id="pObs" hidden><h3>Observación de 30 minutos</h3><p style="font-size:2rem;font-weight:800;margin:0" role="timer" id="pT">30:00</p><label class="t"><input type="checkbox" id="pDemo">Modo demostración (más rápido)</label><div class="f"><label for="reac">Reacción inmediata (si hay)</label><textarea id="reac" rows="2"></textarea></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn s" type="button" id="pReac">Pasar a equipo médico</button><button class="btn" type="button" id="pAlta">Dar de alta</button></div></div></div></div></div></section>
+</main>
+<footer>Prototipo con datos de ejemplo. Lo que escribe aquí no se envía a este sitio ni se guarda; el dictado por voz depende del servicio de su navegador. · <a href="#personal">Acceso para personal del centro (demostración)</a></footer>
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))},R=document.documentElement;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function aviso(t){var a=$('#aviso');a.textContent=t;clearTimeout(aviso.t);aviso.t=setTimeout(function(){a.textContent=''},5000)}
+/* Preferencias */
+var P={size:0,con:false,tema:'auto',dys:false,lh:false,mov:false},TAM=['Normal','Grande','Muy grande','Máximo'];
+try{Object.assign(P,JSON.parse(localStorage.getItem('contigo-prefs')||'{}'))}catch(e){}
+function apP(){R.style.setProperty('--fs',[1,1.15,1.3,1.5][P.size]);R.dataset.contrast=P.con?'high':'normal';if(P.tema==='auto')R.removeAttribute('data-theme');else R.dataset.theme=P.tema;R.dataset.dys=P.dys;R.dataset.lh=P.lh;R.dataset.motion=P.mov?'off':'on';
+$('#aTam').textContent=TAM[P.size];$('#pCon').checked=P.con;$('#pTema').value=P.tema;$('#pDys').checked=P.dys;$('#pLh').checked=P.lh;$('#pMov').checked=P.mov;
+try{localStorage.setItem('contigo-prefs',JSON.stringify(P))}catch(e){}}
+$('#aMas').onclick=function(){P.size=Math.min(3,P.size+1);apP()};$('#aMenos').onclick=function(){P.size=Math.max(0,P.size-1);apP()};
+$('#pCon').onchange=function(){P.con=this.checked;apP()};$('#pTema').onchange=function(){P.tema=this.value;apP()};$('#pDys').onchange=function(){P.dys=this.checked;apP()};$('#pLh').onchange=function(){P.lh=this.checked;apP()};$('#pMov').onchange=function(){P.mov=this.checked;apP()};
+$('#bReset').onclick=function(){P={size:0,con:false,tema:'auto',dys:false,lh:false,mov:false};apP();aviso('Se restablecieron las opciones')};
+$('#bAcc').onclick=function(){var o=$('#acc').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#acc').classList.contains('open')){$('#acc').classList.remove('open');$('#bAcc').setAttribute('aria-expanded','false');$('#bAcc').focus()}});
+/* Voz */
+function leer(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=R.lang==='en'?'en-US':'es-MX';u.rate=.95;speechSynthesis.speak(u)}catch(e){aviso('Su dispositivo no permite leer en voz alta')}}
+$('#bLeer').onclick=function(){var s=$$('main section').filter(function(x){return!x.hidden})[0],c=s.cloneNode(true);Array.prototype.slice.call(c.querySelectorAll('[hidden]')).forEach(function(n){n.remove()});leer(c.innerText||c.textContent)};
+$('#bParar').onclick=function(){try{speechSynthesis.cancel()}catch(e){}};
+$('#leePaso').onclick=function(){leer($$('.paso').filter(function(x){return!x.hidden})[0].innerText)};
+/* Rutas */
+var RT=['inicio','registro','cita','sintomas','ayuda','personal'];
+function go(){var h=(location.hash||'#inicio').slice(1);if(RT.indexOf(h)<0)h='inicio';RT.forEach(function(r){$('#s-'+r).hidden=r!==h});$$('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(h==='cita')rCita();var t=$('#s-'+h+' h1');document.title=t.textContent+' · Contigo';t.focus();window.scrollTo(0,0)}
+window.addEventListener('hashchange',go);
+/* Registro */
+var EDOS='Aguascalientes,Baja California,Baja California Sur,Campeche,Chiapas,Chihuahua,Ciudad de México,Coahuila,Colima,Durango,Estado de México,Guanajuato,Guerrero,Hidalgo,Jalisco,Michoacán,Morelos,Nayarit,Nuevo León,Oaxaca,Puebla,Querétaro,Quintana Roo,San Luis Potosí,Sinaloa,Sonora,Tabasco,Tamaulipas,Tlaxcala,Veracruz,Yucatán,Zacatecas'.split(',');
+$('#edo').innerHTML+=EDOS.map(function(e){return'<option>'+e+'</option>'}).join('');
+var st=0,PS=$$('.paso'),REG=null;
+function edad(v){var n=new Date(v),h=new Date(),a=h.getFullYear()-n.getFullYear();if(h<new Date(h.getFullYear(),n.getMonth(),n.getDate()))a--;return a}
+function val(i){if(i===1){var dv1=domVal();if(dv1)return dv1}if(i===0){if($('#nom').value.trim().length<3)return'Escriba su nombre completo.';if(!$('#nac').value)return'Elija su fecha de nacimiento.';var a=edad($('#nac').value);if(isNaN(a)||a<0||a>110)return'Revise la fecha de nacimiento.';if(a<29||a>75)return'Esta etapa es para personas de 29 a 75 años. Llame al [número 800] y le orientamos.';if(!$('#sinc').checked&&$('#curp').value&&$('#curp').value.length!==18)return'La CURP tiene 18 caracteres. Revísela o marque “No tengo CURP”.';if(!$('#edo').value)return'Elija la entidad donde vive.'}
+if(i===2){var t=$('#tel').value,c=$('input[name=can]:checked').value;if(t&&!/^\d{10}$/.test(t))return'El teléfono debe tener 10 números, sin espacios.';if(!t&&c!=='Visita de un promotor'&&$('#dom').hidden)return'Escriba un teléfono, o elija “Visita de un promotor” o “Vacunación en mi casa”.';var dv=domVal();if(dv)return dv}
+if(i===3&&!$('#cons').checked)return'Para continuar, marque que acepta el aviso de privacidad.';return''}
+function datos(){var ap=$$('input[name=ap]:checked').map(function(x){return x.value});if($('#otro').value.trim())ap.push($('#otro').value.trim());return{nom:$('#nom').value.trim(),nac:$('#nac').value,edo:$('#edo').value,curp:$('#sinc').checked?'Sin CURP':($('#curp').value||'No indicada'),ap:ap,can:$('input[name=can]:checked').value,tel:$('#tel').value||'Sin teléfono',dir:dir()}}
+function showSt(){PS.forEach(function(s,i){s.hidden=i!==st});$('#pp').textContent='Paso '+(st+1)+' de 5';$('#bar').style.width=(st+1)*20+'%';$$('.steps li').forEach(function(l,i){l.style.fontWeight=i===st?'700':'400';l.style.color=i===st?'var(--ink)':''});$('#prev').hidden=st===0;$('#next').textContent=st===4?'Confirmar registro':'Siguiente';$('#err').textContent='';if(st===4){var d=datos();$('#res').innerHTML='<dt>Nombre</dt><dd>'+esc(d.nom)+'</dd><dt>Nacimiento</dt><dd>'+esc(d.nac)+'</dd><dt>Entidad</dt><dd>'+esc(d.edo)+'</dd><dt>CURP</dt><dd>'+esc(d.curp)+'</dd><dt>Apoyos</dt><dd>'+(d.ap.length?esc(d.ap.join(', ')):'Ninguno')+'</dd><dt>Aviso por</dt><dd>'+esc(d.can)+'</dd><dt>Teléfono</dt><dd>'+esc(d.tel)+'</dd>'+(d.dir?'<dt>Dirección de la visita</dt><dd>'+esc(fmtDir(d.dir))+'</dd>':'')}PS[st].querySelector('h2').focus()}
+$('#sinc').onchange=function(){$('#curp').disabled=this.checked;if(this.checked)$('#curp').value=''};
+$('#prev').onclick=function(){st--;showSt()};
+$('#f').onsubmit=function(e){e.preventDefault();var m=val(st);if(m){$('#err').textContent=m;return}if(st<4){st++;showSt();return}
+var d=datos(),r=function(){return String(1000+Math.floor(Math.random()*9000))};d.folio='CTG-'+r()+'-'+r();d.slots=slots();d.slot=0;REG=d;
+$('#formWrap').hidden=true;$('#ok').hidden=false;$('#ok').innerHTML='<div class="res g" role="status"><h2 tabindex="-1" id="okh" style="margin-top:0">Su registro está listo</h2><p>Su folio es <b>'+d.folio+'</b>. Guárdelo o anótelo.</p></div><a class="btn" href="#cita">Ver mi cita</a>';$('#okh').focus()};
+function slots(){var o=[],h=['10:20','11:40','09:00'];for(var i=0;i<3;i++){var d=new Date();d.setDate(d.getDate()+7+i);o.push(d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})+', '+h[i]+' h')}return o}
+/* QR ilustrativo */
+function qr(seed){var s=0;for(var i=0;i<seed.length;i++)s=(s*31+seed.charCodeAt(i))>>>0;function rnd(){s=(s*1664525+1013904223)>>>0;return s/4294967296}var c='',f=function(x,y){return(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12)};for(var y=0;y<21;y++)for(var x=0;x<21;x++){var on;if(f(x,y)){var lx=x%14,ly=y%14;lx=x>12?x-14:x;ly=y>12?y-14:y;on=lx===0||lx===6||ly===0||ly===6||(lx>1&&lx<5&&ly>1&&ly<5)}else on=rnd()>.55;if(on)c+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}return'<svg width="160" height="160" viewBox="0 0 21 21" role="img" aria-label="Código QR de ejemplo para su cita" fill="#000">'+c+'</svg>'}
+function rCita(){var b=$('#citaBox');if(!REG){b.innerHTML='<p class="lead">Aún no hay una cita en este dispositivo. Regístrese o escriba su folio.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><a class="btn" href="#registro">Registrarme</a></div><form id="ff" class="panel" novalidate><div id="errf" class="err" role="alert"></div><div class="f"><label for="fo">Ya tengo folio</label><p class="hint">Ejemplo: CTG-0482-7731</p><input id="fo" type="text" autocapitalize="characters"></div><button class="btn s" type="submit">Consultar</button></form>';$('#ff').onsubmit=function(e){e.preventDefault();var v=$('#fo').value.trim().toUpperCase();if(!/^CTG-\d{4}-\d{4}$/.test(v)){$('#errf').textContent='El folio se ve así: CTG-0000-0000.';return}REG={nom:'Persona de ejemplo',folio:v,ap:['Intérprete de mi lengua'],can:'Llamada con voz',slots:slots(),slot:0};rCita()};return}
+var d=REG;b.innerHTML='<div class="card cita"><div>'+qr(d.folio)+'</div><div><p style="margin:0;color:var(--mu)">Cita confirmada para</p><h2 style="margin:.1em 0">'+esc(d.slots[d.slot])+'</h2><p style="margin:0"><b>Folio:</b> '+esc(d.folio)+'<br>'+(d.dir?'<b>Visita a domicilio:</b> una brigada irá a '+esc(fmtDir(d.dir))+'<br>':'<b>Sede:</b> [nombre de la sede], entrada 2, con rampa<br>')+'<b>Apoyos reservados:</b> '+(d.ap.length?esc(d.ap.join(', ')):'ninguno')+' (tiempo doble de atención)<br><b>Le avisaremos por:</b> '+esc(d.can)+'</p></div></div><div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><button class="btn" type="button" id="bLc">Escuchar mi cita</button><button class="btn s" type="button" id="bCp">Copiar folio</button></div><form id="fr" class="panel"><fieldset style="border:0;padding:0;margin:0"><legend>Cambiar fecha, sin costo</legend>'+d.slots.map(function(s,i){return'<label class="opt"><input type="radio" name="sl" value="'+i+'"'+(i===d.slot?' checked':'')+'>'+esc(s)+'</label>'}).join('')+'</fieldset><button class="btn s" type="submit">Guardar nueva fecha</button></form><h2>Qué llevar</h2><ul><li>Su folio o este código.</li><li>Una identificación, si la tiene. Si no, igual le atendemos.</li><li>Ropa que deje libre el brazo.</li></ul>';
+$('#bLc').onclick=function(){leer('Su cita es el '+d.slots[d.slot]+'. Su folio es '+d.folio.replace(/-/g,' guion ')+'.')};
+$('#bCp').onclick=function(){try{navigator.clipboard.writeText(d.folio).then(function(){aviso('Folio copiado')},function(){aviso('No se pudo copiar. Anótelo: '+d.folio)})}catch(e){aviso('Anótelo: '+d.folio)}};
+$('#fr').onsubmit=function(e){e.preventDefault();d.slot=+$('input[name=sl]:checked').value;aviso('Listo, su cita cambió');rCita()}}
+/* Seguimiento */
+var NV=[{c:'g',t:'Todo parece normal',x:'Es común sentir molestias leves uno o dos días. Descanse, tome agua y mueva el brazo con suavidad. Le escribiremos mañana para saber cómo sigue.'},{c:'y',t:'Una persona del equipo médico le llamará',x:'Le llamaremos en menos de 2 horas por el canal que eligió. Si empeora antes, llame al [número 800] o cambie su respuesta a “Me siento muy mal”.'},{c:'rd',t:'Necesita atención inmediata',x:'Llame ahora al 911 o pida a alguien que le lleve al servicio de urgencias más cercano. No espere.'}],ch=0;
+function rSem(){var m=ch;$$('.sy:checked').forEach(function(x){m=Math.max(m,+x.dataset.n)});var n=NV[m];$$('.sem button').forEach(function(b){b.setAttribute('aria-pressed',(+b.dataset.n===m)+'')});
+$('#semRes').innerHTML='<div class="res '+n.c+'"><h2 style="margin-top:0">'+n.t+'</h2><p>'+n.x+'</p><div style="display:flex;flex-wrap:wrap;gap:10px">'+(m===2?'<a class="btn r" href="tel:911">Llamar al 911</a>':'')+'<button class="btn'+(m===2?' s':'')+'" type="button" id="bEnv">Enviar mi reporte al equipo médico</button><button class="btn s" type="button" id="bLs">Escuchar</button></div></div>';
+$('#bLs').onclick=function(){leer(n.t+'. '+n.x)};$('#bEnv').onclick=function(){var k='RPT-'+Math.floor(1000+Math.random()*9000);$('#semRes').innerHTML='<div class="res '+n.c+'" role="status"><h2 style="margin-top:0">Recibimos su reporte</h2><p>Su número de reporte es <b>'+k+'</b>. '+(m===0?'Gracias por avisarnos.':'El equipo médico ya lo vio y le contactará.')+'</p></div>'}}
+$$('.sem button').forEach(function(b){b.onclick=function(){ch=+b.dataset.n;rSem()}});$$('.sy').forEach(function(x){x.onchange=rSem});
+/* Ayuda */
+$$('[data-demo]').forEach(function(b){b.onclick=function(){aviso(b.dataset.demo+' (demostración)')}});
+$('#bLsm').onclick=function(){var p=$('#lsm');p.hidden=false;p.innerHTML='<b>Conectando con un intérprete de lengua de señas…</b><br>Tiempo estimado de espera: menos de 2 minutos. (Demostración)'}
+$('#fl').onsubmit=function(e){e.preventDefault();if(!/^\d{10}$/.test($('#lt').value)){$('#errl').textContent='Escriba un teléfono de 10 números.';return}$('#errl').textContent='';aviso('Listo. Le llamaremos por la '+$('#lh').value.toLowerCase().replace('mañana','mañana')+'.');$('#fl').reset()};
+apP();showSt();go();
+</script>
+<script>
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,stopV=false,recCur=null,geo='';
+function LG(){return R.lang==='en'?'en-US':'es-MX'}
+function dir(){if($('#dom').hidden)return null;return{calle:$('#dcalle').value.trim(),col:$('#dcol').value.trim(),mun:$('#dmun').value.trim(),cp:$('#dcp').value.trim(),ref:$('#dref').value.trim(),per:$('#dper').value.trim(),hor:$('#dhor').value,esc:$('#desc').checked,geo:geo}}
+function fmtDir(x){return[x.calle,x.col,x.mun,x.cp&&('C.P. '+x.cp)].filter(Boolean).join(', ')+(x.ref?'. Cómo llegar: '+x.ref:'')+(x.per?'. Abre la puerta: '+x.per:'')+'. Horario: '+x.hor+(x.esc?'. Acceso difícil o con escalones':'')+(x.geo?'. Ubicación compartida':'')}
+function domVal(){if($('#dom').hidden||!PS[st].contains($('#dom')))return'';if(!$('#dcalle').value.trim()&&!$('#dref').value.trim())return'Escriba su dirección o, si no tiene calle, cómo llegar a su casa.';if(!$('#dcol').value.trim())return'Escriba su colonia o localidad.';var cp=$('#dcp').value;if(cp&&!/^[0-9]{5}$/.test(cp))return'El código postal tiene 5 números.';return''}
+function togDom(){var casa=$('#apCasa').checked,pro=$('input[name=can]:checked').value==='Visita de un promotor',d=$('#dom'),was=d.hidden;if(casa)$('#apCasa').closest('label').insertAdjacentElement('afterend',d);else if(pro)$('input[name=can]').closest('fieldset').insertAdjacentElement('afterend',d);d.hidden=!(casa||pro);if(was&&!d.hidden){aviso('Se abrió el formulario de dirección. Llénelo para la visita.');d.scrollIntoView({block:'nearest'})}}
+$$('input[name=ap],input[name=can]').forEach(function(x){x.addEventListener('change',togDom)});
+$('#bGeo').onclick=function(){if(!navigator.geolocation){aviso('Su dispositivo no comparte ubicación');return}navigator.geolocation.getCurrentPosition(function(p){geo=p.coords.latitude.toFixed(4)+','+p.coords.longitude.toFixed(4);$('#geoSt').textContent='Ubicación guardada. Gracias.'},function(){aviso('No pudimos obtener su ubicación. Puede escribir su dirección.')},{timeout:10000})};
+/* Dictado */
+var NUM={cero:0,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9},MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],ACC=new RegExp('['+String.fromCharCode(768)+'-'+String.fromCharCode(879)+']','g');
+function norm(s){return s.toLowerCase().normalize('NFD').replace(ACC,'')}
+function limpia(el,t){t=t.trim();var id=el.id;
+if(el.type==='tel'||id==='dcp')return t.split(' ').map(function(w){var n=NUM[norm(w)];return n!==undefined?n:w}).join('').replace(/[^0-9]/g,'');
+if(id==='curp')return t.split(' ').join('').toUpperCase().slice(0,18);
+if(id==='fo'||id==='pf'){var m=t.toUpperCase().split(' ').join('').split('-').join('').match(/^CTG([0-9]{4})([0-9]{4})$/);return m?'CTG-'+m[1]+'-'+m[2]:t.toUpperCase()}
+if(id==='lote')return t.split(' ').join('').toUpperCase();
+if(el.type==='date'){var d=norm(t).match(/([0-9]{1,2}) *(?:de)? *([a-z]+) *(?:de|del)? *([0-9]{4})/);if(!d)return'';var mi=MES.indexOf(d[2]);if(mi<0)return'';return d[3]+'-'+('0'+(mi+1)).slice(-2)+'-'+('0'+d[1]).slice(-2)}
+if(el.tagName==='SELECT'){var o=[].slice.call(el.options).filter(function(x){return x.value&&(norm(x.text)===norm(t)||norm(t).indexOf(norm(x.text))>=0)})[0];return o?o.value:''}
+return t.charAt(0).toUpperCase()+t.slice(1)}
+function MSG(e){return e==='not-allowed'||e==='service-not-allowed'?'Permita el micrófono en su navegador, o escriba su respuesta.':e==='no-speech'?'No le escuché. Intente de nuevo.':'No se pudo usar el dictado. Puede escribir su respuesta.'}
+function oir(){return new Promise(function(res,rej){var r=new SR();recCur=r;r.lang=LG();r.interimResults=false;r.onresult=function(e){res(e.results[0][0].transcript)};r.onerror=function(e){rej(e.error)};r.onend=function(){res(null)};try{r.start()}catch(x){rej('error')}})}
+function hablar(t){return new Promise(function(r){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=LG();u.onend=r;u.onerror=r;speechSynthesis.speak(u);setTimeout(r,20000)}catch(e){r()}})}
+function poner(el,t){var v=limpia(el,t);if(!v){aviso(el.type==='date'?'No entendí la fecha. Diga, por ejemplo: 15 de marzo de 1960.':'No entendí. Intente otra vez o escriba su respuesta.');return false}el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));return true}
+async function dictar(el,b){var sp=b.querySelector('span');sp.textContent='Escuchando…';b.disabled=true;try{var t=await oir();if(t===null)aviso('No le escuché. Intente de nuevo.');else if(poner(el,t))aviso('Escrito: '+el.value)}catch(e){aviso(MSG(e))}b.disabled=false;sp.textContent='Dictar'}
+var DIC=['#nom','#nac','#curp','#edo','#tel','#dcalle','#dcol','#dmun','#dcp','#dref','#dper','#otro','#lt','#fo','#pf','#lote','#reac'];
+function initDic(){if(!SR)return;DIC.forEach(function(s){var el=$(s);if(!el||el.dataset.dic)return;el.dataset.dic=1;var l=document.querySelector('label[for='+el.id+']'),b=document.createElement('button');b.type='button';b.className='btn s sm';b.style.marginTop='6px';b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar</span>';b.setAttribute('aria-label','Dictar: '+(l?l.textContent:el.id));b.onclick=function(){dictar(el,b)};el.insertAdjacentElement('afterend',b)})}
+async function guiado(){stopV=false;var ids=st===0?['#nom','#nac','#curp','#edo']:st===2?['#tel','#dcalle','#dcol','#dmun','#dcp','#dref','#dper']:[];ids=ids.filter(function(s){var e=$(s);return e&&!e.disabled&&!e.closest('[hidden]')});
+if(!ids.length){await hablar('En este paso se elige tocando las opciones. Puede usar el botón Escuchar este paso para que se lo lea.');return}
+await hablar('Voy a hacerle unas preguntas. Responda después de cada pregunta. Diga omitir para saltar una.');
+for(var k=0;k<ids.length&&!stopV;k++){var el=$(ids[k]),l=document.querySelector('label[for='+el.id+']');for(var n=0;n<2&&!stopV;n++){await hablar(l.textContent+(el.type==='date'?'. Diga, por ejemplo, 15 de marzo de 1960.':''));var t;try{t=await oir()}catch(e){aviso(MSG(e));stopV=true;break}if(t&&/^(omitir|siguiente|saltar)/.test(norm(t)))break;if(t&&poner(el,t)){await hablar('Anotado: '+(el.type==='tel'||el.id==='curp'?el.value.split('').join(' '):el.value));break}await hablar('No le entendí.')}}
+if(!stopV)await hablar('Listo. Revise lo escrito y toque Siguiente.')}
+$('#vozPaso').onclick=guiado;$('#bParar').addEventListener('click',function(){stopV=true;try{recCur&&recCur.abort()}catch(e){}});
+if(!SR){$('#vozPaso').hidden=true;$('#vozAviso').textContent='Su navegador no permite dictado por voz. Puede escribir sus respuestas o usar un promotor.'}
+var _rc=rCita;rCita=function(){_rc();initDic()};
+/* Idioma */
+var EN=[['nav li:nth-child(1) a','Home'],['nav li:nth-child(2) a','Sign up'],['nav li:nth-child(3) a','My appointment'],['nav li:nth-child(4) a','How I feel'],['nav li:nth-child(5) a','Help'],['#bLeer','Read this page aloud'],['#bAcc','Accessibility'],['.skip','Skip to content'],['#s-inicio h1','Your vaccine, with support at every step'],['#s-inicio .lead','Register, check your appointment and tell us how you feel after your shot. It is free and voluntary. If anything is unclear, you can listen to it, enlarge it or ask us to call you.'],['#s-inicio .grid a:nth-child(1)','<h3><span class="num">1</span>Sign up</h3>Five short steps to get your appointment.'],['#s-inicio .grid a:nth-child(2)','<h3><span class="num">2</span>See my appointment</h3>Date, time, place and reserved support.'],['#s-inicio .grid a:nth-child(3)','<h3><span class="num">3</span>How I feel</h3>After your shot, tell us how you are.'],['#s-inicio > h2','How it works'],['#s-inicio ol li:nth-child(1)','You sign up online, by phone or with a community promoter.'],['#s-inicio ol li:nth-child(2)','You get your appointment and reminders 7, 2 and 1 days before.'],['#s-inicio ol li:nth-child(3)','You come with the support you need; a host goes with you.'],['#s-inicio ol li:nth-child(4)','We follow up after 24 hours, 72 hours and 7 days.'],['#s-inicio .panel h3','No internet or have questions?'],['#s-inicio .panel p','Call free of charge [800 number], 24 hours a day, or ask a community promoter for help.'],['#s-inicio .panel a','See all ways to get help']];
+$('#pLen').onchange=function(){var l=this.value;R.lang=l;EN.forEach(function(p){var e=$(p[0]);if(!e)return;if(e.dataset.es===undefined)e.dataset.es=e.innerHTML;e.innerHTML=l==='en'?p[1]:e.dataset.es});var h=(location.hash||'#inicio').slice(1);var t=$('#s-'+(RT.indexOf(h)<0?'inicio':h)+' h1');document.title=t.textContent+' · Contigo'};
+/* Personal del centro */
+var COLA=[{i:'M. G. L.',f:'CTG-0317-2209',h:'10:20',ap:['Intérprete de lengua de señas','tiempo doble']},{i:'R. P. S.',f:'CTG-0950-1184',h:'10:40',ap:['Rampa o silla de ruedas']},{i:'A. H. C.',f:'CTG-0611-5530',h:'11:00',ap:[]},{i:'T. M. V.',f:'CTG-0733-8842',h:'11:20',ap:['Intérprete de mi lengua','acompañante']}],cur=-1,att=false,left=1800,tm=null,cnt=0,done={};
+function fmt(s){return('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function pCola(){$('#pCola').innerHTML='<tr style="text-align:left"><th style="padding:6px">Persona</th><th>Hora</th><th>Estado</th><th></th></tr>'+COLA.map(function(c,i){return'<tr style="border-top:1px solid var(--bd)"><td style="padding:8px 6px">'+esc(c.i)+'<br><small>'+esc(c.f)+'</small></td><td>'+c.h+'</td><td>'+(done[i]?'Atendida':i===cur?'En atención':'En espera')+'</td><td><button class="btn s sm" type="button" data-i="'+i+'"'+(done[i]?' disabled':'')+'>Recibir</button></td></tr>'}).join('');$$('#pCola button').forEach(function(b){b.onclick=function(){recibe(+b.dataset.i)}})}
+function recibe(i){if(att){aviso('Termine la atención actual primero');return}cur=i;var c=COLA[i];$('#pVacia').hidden=true;$('#pForm').hidden=false;$('#pObs').hidden=true;$('#pReg').hidden=false;$('#errp').textContent='';$('#errp2').textContent='';$('#pQuien').textContent=c.i+' · '+c.f;$('#pApoyos').innerHTML=c.ap.length?'<div class="res y" style="margin:10px 0;padding:10px"><b>Apoyos solicitados:</b> '+esc(c.ap.join(', '))+'</div>':'<p class="hint">Sin apoyos solicitados.</p>';pCola()}
+$('#pBus').onclick=function(){var f=$('#pf').value.trim().toUpperCase(),ix=-1;COLA.forEach(function(c,i){if(c.f===f)ix=i});if(ix<0){$('#errp').textContent='No encontramos ese folio en la fila de hoy.';return}$('#errp').textContent='';recibe(ix)};
+$('#pRegBtn').onclick=function(){if($('#lote').value.trim().length<3){$('#errp2').textContent='Escriba el lote del frasco.';return}if(!$('#paplica').value.trim()){$('#errp2').textContent='Escriba quién aplica.';return}$('#errp2').textContent='';att=true;left=1800;$('#pReg').hidden=true;$('#pObs').hidden=false;$('#pT').textContent=fmt(left);tm=setInterval(function(){left=Math.max(0,left-($('#pDemo').checked?60:1));$('#pT').textContent=fmt(left);if(left===0){clearInterval(tm);aviso('Observación completa. Ya puede dar de alta.')}},1000);aviso('Aplicación registrada a las '+new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}))};
+$('#pReac').onclick=function(){if(!$('#reac').value.trim()){$('#errp2').textContent='Describa la reacción.';return}$('#errp2').textContent='';aviso('Reacción enviada al equipo médico')};
+$('#pAlta').onclick=function(){if(left>0){$('#errp2').textContent='Faltan '+fmt(left)+' de observación.';return}done[cur]=true;cnt++;$('#pCnt').textContent=cnt;att=false;cur=-1;clearInterval(tm);['#lote','#paplica','#reac'].forEach(function(s){$(s).value=''});$('#pForm').hidden=true;$('#pVacia').hidden=false;$('#errp2').textContent='';aviso('Persona dada de alta');pCola()};
+initDic();togDom();pCola();if((location.hash||'')==='#cita')rCita();
+</script>
+</body>
+</html>
